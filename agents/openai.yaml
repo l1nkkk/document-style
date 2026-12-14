@@ -1,0 +1,4 @@
+interface:
+  display_name: "Document Style · 文档风格"
+  short_description: "按平台、用途和主题组织文档，评审飞书、Notion 与 Markdown 的规范变更"
+  default_prompt: "使用 $document-style 整理这篇文档，让读者能快速找到关键条件和操作步骤。"

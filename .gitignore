@@ -1,0 +1,14 @@
+.DS_Store
+
+# Local settings, credentials and non-public samples
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.local.*
+.private/
+/.config/
+/config.yaml
+/config.yml
+/local/
