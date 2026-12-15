@@ -1,14 +1,9 @@
-# 技术线图
+# Technical line art
 
-用细线、清晰边界和简短标签画出对象的关系。图型由[读者的问题](../../common/illustration.md)决定，颜色、字形和间距由当前主题的其他样式提供。
+Use crisp, thin outlines, restrained fills, and short, legible labels. Inherit color, typography, and spacing from the selected styles.
 
-- 主体用轻底色与细轮廓。共享对象只画一次，各方分别连到同一个对象。箭头旁写明动作，交叉处留出区分空间。
-- 在表意明确时省去装饰图标。系统触发的动作在连线上标明触发者，避免看起来像可点击按钮。
-- 对照场景对齐起始条件、时间点和相同角色的位置。状态变化前后保持对象名称一致。以主要关系为画面中心，图题可以放在原生图注中。
-- 在最终宽度检查线条、字号与边界。对照多张图，确保相同角色采用一致画法。
+- Use a consistent stroke family and arrowhead size. Leave clearance at crossings and around labels. Keep background structure visually quieter than the principal objects.
+- Use flat shapes and minimal ornament. Reserve button-like styling for controls the reader can actually operate.
+- Keep the same visual treatment for equivalent roles across figures. Check line contrast, label spacing, and legibility at the final width.
 
-## 可复用的绘图描述
-
-> 画一张状态变化图，读者需要判断什么时候可以离线读完整本书。沿同一条时间线画出“下载中”“校验中”“已下载”。第一条连线标“文件传输完成”，第二条标“完整性校验通过”。在“已下载”下写“可离线阅读”。采用当前主题的文字层级和配色，线条细且清晰。给两个条件留足空间。
-
-按具体任务核对真实状态和异常分支。这里的阅读应用是教学示例。
+When a tool accepts a style prompt, describe the visual treatment separately from the selected diagram's content. For example, request a light background, fine outlines, generous space for labels, and restrained accents from the selected palette.

@@ -1,26 +1,26 @@
-# Markdown 高亮提醒
+# Markdown callouts
 
-## 采用的规则
+## Adopted rules
 
-- [高亮块的共同要求](../../../common/components/callout.md)
+- [Shared callout guidance](../../../components/callout.md)
 
-## 通用写法
+## Portable rendering
 
-单独起一段，加粗简短标签。前后空行让提醒与解释在纯文本、预览和导出后都能区分。保留普通引用符号 `>` 给真正的引用或约定好的补充说明。
+Use a separate paragraph with a short bold label. Surround it with blank lines. Reserve ordinary blockquotes for quotations or an established convention for supplementary material.
 
 ```markdown
-**离线阅读**　等书架显示“已下载”，再断网阅读整本书。
+**Offline reading** Wait until the bookshelf says “Downloaded” before going offline.
 ```
 
-## 已知在 GitHub 上展示
+## GitHub rendering
 
-对于影响操作成功的重要条件，可使用 GitHub Alert。按内容含义选择提示级别，避免仅因颜色而改变重要性。提示块单独成段，放在列表与其他嵌套结构之外。
+For a critical condition on GitHub, consider an alert. Choose its type by meaning. Keep the block outside lists or other nested structures.
 
 ```markdown
 > [!IMPORTANT]
-> 等书架显示“已下载”，再断网阅读整本书。
+> Wait until the bookshelf says “Downloaded” before going offline.
 ```
 
-检查目标预览。需要兼容多个渲染器或出现裸露的扩展标记时，采用通用写法。
+Use the portable form when several renderers must work or when the preview exposes raw extension syntax.
 
-[GitHub Alerts 官方说明](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts) · [平台总览](../README.md) · [跨平台对照](../../../common/components/README.md)
+[GitHub alerts](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts) · [Platform guide](../README.md) · [Component map](../../../components/README.md)

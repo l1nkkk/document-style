@@ -1,53 +1,83 @@
 # document-style
 
-一套面向人和 AI 的文档写作与排版规范。用同一套写作原则组织内容，按用途选择结构，按平台选组件，再用主题搭配颜色、字体、插图和布局。
+[中文](#中文) · [English](#english) · [MIT](LICENSE)
 
-**离线阅读**　等书架显示“已下载”，再断网阅读整本书。
+## 中文
 
-这句话用在飞书里，可以放进原生高亮块。在 Notion 里可以使用 Callout。在普通 Markdown 里，像上面这样写成独立段落，也能让读者一眼看见断网前要确认的条件。
+一套可以直接阅读，也可以交给 AI 使用的文档写作与排版规范。按读者目的组织内容，按目标平台选择呈现方式，按主题搭配颜色、字体、插图和布局。
 
-[看同一份文档的三种写法](examples/offline-reading.md) · [试读清爽蓝灰主题](themes/clean-blue-gray/README.md) · [查看一次跨平台评审](examples/sync-review.md)
+一条飞书通知可以只有一句话。一份需要评审的技术方案则要讲清目标、取舍和验证依据。两者可以沿用同一套飞书排版偏好。[试读不同用途的示例](examples/scenarios.md)
 
-## 开始使用
+### 安装与使用
 
-**直接阅读**时，从[写作原则](common/writing.md)和[内容组织](common/structure.md)开始。要修改具体组件，按[跨平台对照表](common/components/README.md)找到目标实现。
-
-**交给 Codex** 时，将仓库作为一个完整的 Skill 安装。macOS 或 Linux 上，在本仓库根目录执行以下命令。目标位置应当空闲，已有同名安装时先核对指向。
+在 macOS 或 Linux 上，克隆仓库后将它链接到 Codex。已有本地仓库时，在仓库根目录从第三行开始。请先确认目标位置可用。
 
 ```sh
+git clone https://github.com/l1nkkk/document-style.git
+cd document-style
 mkdir -p "$HOME/.agents/skills"
 ln -s "$PWD" "$HOME/.agents/skills/document-style"
 ```
 
-符号链接让本地仓库与技能使用同一份文件。在新会话中，用 `$document-style` 指定这套规范。
+在 Codex 新会话中可以这样使用。
 
-> 用 $document-style 将离线阅读指南整理成飞书文档。标出断网前要检查的条件，用表格说明各个下载状态。
+> 用 $document-style 整理一份飞书操作指南。说明断网前怎样确认下载完成，用表格比较各个状态。
 
-支持 Agent Skills 的其他工具可按各自的安装方式加载仓库根目录的 [SKILL.md](SKILL.md)。规范由 AI 按任务读取。写入在线文档时使用当前环境可用、已授权的编辑工具。
+其他支持 Agent Skills 的工具可以按各自的安装方式加载仓库根目录。在线写入需要已授权的编辑工具。模型指令使用英文，交付语言跟随任务要求。[Codex 安装说明](https://learn.chatgpt.com/docs/build-skills) · [Agent Skills 规范](https://agentskills.io/specification)
 
-[Codex 技能安装说明](https://learn.chatgpt.com/docs/build-skills) · [Agent Skills 规范](https://agentskills.io/specification)
+### 选择规范
 
-## 这些规范如何组合
-
-| 要解决的问题 | 从哪里开始 |
+| 需要 | 可以选择 |
 | --- | --- |
-| 需要保留哪些条件，怎样组织推导，什么时候配图？ | [写作](common/writing.md) · [结构](common/structure.md) · [配图](common/illustration.md) |
-| 这份文档要帮助读者完成什么？ | [用途扩展方式](purposes/README.md) |
-| 目标平台有哪些原生组件和替代形式？ | [飞书](platforms/lark/README.md) · [Notion](platforms/notion/README.md) · [Markdown](platforms/markdown/README.md) |
-| 怎样换一项字体、插图、配色或布局？ | [样式与主题指南](themes/README.md) |
+| 组织内容 | 操作指南、技术讲解、技术方案、调研报告。短通知、会议记录等可以直接按材料组织 |
+| 选择平台 | 飞书、Notion、Markdown。飞书保留原生动态编号、三级目录上限等默认偏好 |
+| 选择表达方式 | 按需使用标题、引用、表格、图注、代码块和高亮块。图型随读者要理解的关系而定 |
+| 调整视觉风格 | 选用清爽蓝灰，或单独替换颜色、字体、插图或布局。未选主题时沿用原稿或平台样式 |
 
-首版用高亮块完整演示组件对照。其他组件的梳理进度见[组件索引](common/components/README.md)。用途按实际需求增补，当前可直接采用通用结构。
+[跨平台高亮块](examples/offline-reading.md) · [清爽蓝灰预览](themes/clean-blue-gray/README.md) · [主题和条件配置](themes/README.md)
 
-## 选择主题
+### 改进规范
 
-未指定主题时沿用原稿或平台默认样式。可以在任务中指定主题，也可以通过[本地配置](themes/README.md)长期选用某种配色、字体、插图或布局。四项样式可以分别替换。
+单篇修改只影响当前文档。需要长期复用时，可以设置本地偏好，或明确提出修改仓库规范。调整某个平台后，AI 会展示其他平台的对应效果与差异，由维护者选择同步范围。
 
-## 如何改进仓库
+[贡献指南](CONTRIBUTING.md) · [同步评审示例](examples/sync-review.md) · [英文模型入口](SKILL.md)
 
-编辑某一篇文档时，改动只作用于该篇。希望后续文档也沿用某个做法时，明确指出要更新的规范和适用范围。
+## English
 
-> 更新飞书高亮块规范。遇到需要等待的提醒时，写明状态尚未达到时应采取的动作，并列出其他平台的同步建议。
+Use these writing and layout guides directly or install them as an AI skill. Choose the structure for the reader's goal, render it on the target platform, and combine color, typography, illustration, and layout in a theme.
 
-AI 会先处理飞书，再展示 Notion、Markdown 的效果差异与候选改动。你可以全部接受、只选部分平台、修改建议或暂不同步。
+A Lark announcement can be one sentence. A design proposal may need goals, tradeoffs, and evidence for a decision. Both can share the same Lark defaults. [Compare the examples](examples/scenarios.md)
 
-[维护者与贡献者指南](CONTRIBUTING.md) · [仓库内的 AI 指引](AGENTS.md) · [MIT 许可证](LICENSE)
+### Install and use
+
+On macOS or Linux, clone the repository and link it to Codex. If you already have a checkout, start at line three from its root. Check that the destination is available first.
+
+```sh
+git clone https://github.com/l1nkkk/document-style.git
+cd document-style
+mkdir -p "$HOME/.agents/skills"
+ln -s "$PWD" "$HOME/.agents/skills/document-style"
+```
+
+Try this in a new Codex conversation.
+
+> Use $document-style to write a Lark guide to offline reading. Explain how to confirm a download is complete and compare the states in a table.
+
+Other Agent Skills clients can load the repository root using their own installation process. Online edits require an authorized editor. Model instructions are in English. The task determines the output language. [Codex installation](https://learn.chatgpt.com/docs/build-skills) · [Agent Skills specification](https://agentskills.io/specification)
+
+### Choose what applies
+
+| Need | Choices |
+| --- | --- |
+| Organize content | How-to, technical explanation, technical design, or research report. Short notices and minutes can follow the source directly. |
+| Choose a platform | Lark, Notion, or Markdown. Lark defaults include native section numbering and up to three outline levels. |
+| Present an idea | Use headings, quotations, tables, captions, code blocks, and callouts as needed. Choose diagrams by the relationship readers need to see. |
+| Adjust appearance | Choose Clean Blue Gray or replace one visual dimension. With no selected theme, keep the source or platform style. |
+
+[Cross-platform callouts](examples/offline-reading.md) · [Clean Blue Gray preview](themes/clean-blue-gray/README.md) · [Themes and conditional settings](themes/README.md)
+
+### Improve the rules
+
+A one-off edit affects the current document. For reuse, save a local preference or explicitly request a repository change. After a platform-specific update, the agent compares equivalent treatments and lets maintainers choose where to apply the change.
+
+[Contributing](CONTRIBUTING.md) · [Review example](examples/sync-review.md) · [Model entry point](SKILL.md)

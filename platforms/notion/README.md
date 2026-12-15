@@ -1,10 +1,20 @@
-# Notion 页面
+# Notion pages
 
-把内容组织为可单独编辑的块。按章节、主题和子问题选择对应层级的标题，保留已有的页面链接和块引用。
+Keep the page editable as blocks. Use the page's available type and color controls and respect existing conventions. Reserve toggles for supplementary explanations whose prerequisites are visible before expansion.
 
-- **重点与原文摘录**分别使用 [Callout](components/callout.md) 和 Quote。长解释放在关联段落旁，按需使用折叠块，必要前提放在展开前即可读到的位置。
-- **步骤与比较**用有序列表或简单表格。需要筛选、排序或关联条目时，再考虑数据库。
-- **字体与颜色**按当前页面支持的样式呈现。通过原生标题、普通正文和有限的强调色表达层次，保留已有页面的阅读习惯。
-- **修改已有块**时核对原有子块、富文本、链接与评论位置。优先保留块身份，写入后查看对应块及邻近内容。导入 Markdown 时尤其要检查块类型、嵌套和图片说明。
+## Adopted rules
 
-[Notion 块类型参考](https://developers.notion.com/reference/block)
+| Element | Notion default and implementation |
+| --- | --- |
+| [Heading](../../components/heading.md) | Choose native heading blocks for the sections readers need to find. Preserve links to existing blocks. |
+| [Quotation](../../components/blockquote.md) | Use Quote for an excerpt and keep attribution with the passage. |
+| [Table](../../components/table.md) | Prefer a simple table for static comparisons. When writing blocks, match the cells to the table width. Consider a database when readers must filter or relate records. |
+| [Code block](../../components/code-block.md) | Use a Code block and a supported language, or plain text for unclassified material. |
+| [Caption](../../components/caption.md) | Use the image's caption where exposed by the editor. Otherwise keep the explanation immediately below the image. |
+| [Callout](components/callout.md) | Follow the dedicated guide for adoption and rendering. |
+
+## Editing
+
+Apply the [editing guide](../../common/editing.md). Preserve block identity, children, rich text, and discussion anchors where available. After Markdown import, verify nesting, block types, and captions.
+
+[Block reference](https://developers.notion.com/reference/block) · [Media captions](https://www.notion.com/help/images-files-and-media#caption)

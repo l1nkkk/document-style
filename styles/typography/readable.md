@@ -1,8 +1,8 @@
-# 易读的字号层次
+# Readable type hierarchy
 
-**保留标题、正文、节点标签和辅助说明之间的大小差异，控制最大的文字。** 用文档嵌入后的实际大小判断上限，避免大标题占用读者理解关系所需的空间。
+Allow clear differences between titles, body text, node labels, and supporting notes. Limit the largest text by the appearance at the final reading width. Keep the subject of the visual prominent.
 
-- 正文优先沿用平台的原生字体与标题层级。可选字体时选清晰的无衬线字体，使用设备已有的中文字体回退，代码使用等宽字体。
-- 解释图中，标题可比节点标签稍大，辅助说明可再小一级。确保标题不会压过主要对象，辅助说明在正文宽度下能直接读出。
-- 主要通过层级和位置区分角色。粗体集中在结论或必要条件，长段解释保持正常字重。数字、英文和中文混排时检查换行及对齐。
-- 有参考样张时对照实际阅读宽度。版面拥挤时先拆图或重排。单张图的像素数和某次提示词中的字号只适用于当次输出。
+- Favor native heading and text styles. Where fonts are configurable, use a clear sans serif with suitable fallback glyphs for the document language and a monospace face for code.
+- In diagrams, titles may be larger than node labels, with supporting text one step smaller. Keep notes legible at the embedded size.
+- Use bold selectively for key phrases and necessary qualifications. Keep long explanations at regular weight. Check alignment and wrapping for mixed scripts and numbers.
+- Compare at the same reading width as any supplied reference. Adjust layout before shrinking text. Pixel sizes from an individual sample apply only to that output.

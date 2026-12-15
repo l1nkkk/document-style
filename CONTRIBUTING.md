@@ -1,61 +1,61 @@
-# 贡献与迭代
+# 贡献指南 · Contributing
 
-**修改一条规范时，先明确它会改变哪些文档。** 维护者和 AI 共用本流程。一次排版、一次审稿或对某篇文章的反馈，作用范围是那份交付物。明确要求更新规范、长期记住偏好或维护仓库时，才进入下面的流程。
+[中文](#中文) · [English](#english)
 
-## 找到本次改动的位置
+## 中文
 
-| 变更类型 | 修改位置 | 需要查看的关联 |
+一条规则应该放在哪里，取决于它在什么条件下成立。先写出一个应该生效的例子，再换一个条件，找出一个应当排除的例子。
+
+### 判断归属
+
+一次修改留在当前文档。个人默认值保存在[本地设置](themes/README.md)，项目专属约定放入对应项目。对于希望公开复用的规则，逐项改变用途、平台、组件、图型或主题，看哪项变化会让规则失效。
+
+| 适用范围 | 位置 | 例子 |
 | --- | --- | --- |
-| 设置默认主题 | 仓库外的[本地配置](themes/README.md) | 主题和覆盖项 |
-| 调整某个平台的提醒方式 | 指定平台的组件文件 | [组件对照](common/components/README.md)、共同条款及其余平台的实际实现 |
-| 调整共用要求 | 共用条款 | 所有直接或间接使用方及示例 |
-| 调整特定用途的内容顺序 | [用途规范](purposes/README.md) | 跨项目适用范围 |
-| 更换一个主题的字体 | 该主题选用的字体规范或配置 | 引用同一字体的全部主题 |
-| 增加插图风格 | 本地覆盖或明确要求新增的公共样式 | 哪些主题应采用、哪些只作候选 |
+| 各类文档的内容质量 | `common/` | 保留影响结论的前提。改稿与配图规范仅在相应任务中读取 |
+| 读者目标与内容顺序 | `purposes/` | 技术讲解中，把代码、输出和解析放在一起 |
+| 组件的表达目的 | `components/` | 图注补充图片的范围与来源 |
+| 图中要保留的关系 | `diagrams/` | 对照图对齐观察时间 |
+| 平台能力、替代方案和默认偏好 | `platforms/` | 飞书章节使用动态编号 |
+| 单项视觉表现 | `styles/` | 线条、配色或字号层次 |
+| 多项样式的组合 | `themes/` | 复用现有配色，只替换插图风格 |
 
-本地默认值保存在仓库外。项目特有的要求保存在对应项目中。明确要求修改公共规范时，只提取可复用的规则，另写虚构示例。
+**一条要求可能包含多个条件。** 例如“仅飞书里的技术方案用手绘图”，需要同时匹配用途和平台。个人需求使用条件配置。若明确作为飞书公共默认值，在飞书规范中保留技术方案这个条件，引用可复用的插图样式。用飞书通知和 Markdown 技术方案检查边界。
 
-## 从一个平台提出改进
+### 评审和验收
 
-1. **定位同一阅读需求。** 记录原规则及其出处。从组件对照表查找同名组件，搜索实际引用和替代做法。例如 Markdown 的重点段落也可能承担 Callout 的功能。索引中“待梳理”的项目需要检查平台规范后再判断。
-2. **先完成明确指定的改动。** 把本次差异写入源平台组件的“平台呈现”或“本地规则”部分，并同步该平台实例。若要暂时替换共同要求，写清本地例外针对的句子和适用条件。当地规则在该范围优先。共享文件和其他平台留到评审后处理。
-3. **逐平台比较实际效果。** 从同一段原文出发，列出已有写法、建议写法、可见效果、局限和拟修改文件。标明“已满足”“可直接实现”“可替代”“无法实现”或“待核实”。仅在阅读目的也适用时提出同步。纯平台语法修正通常只需说明检查结果。
-4. **把选择权交给用户。** 有候选改动时，给出[可直接评审的示例](examples/sync-review.md)。支持全部、选定平台、暂不同步和先改建议。用户只说“同步 Notion”时，授权范围为源平台与 Notion。沉默、讨论和示例文字不能视为批准。用户已明确批准具体方案和对象时可直接按其范围处理。
-5. **核对并落实选择。** 重新读取评审涉及的文件，若新变化影响已展示的效果，仅对改变的部分重新评审。把获批共同要求提取到共享位置，删除已经被共同条款取代的本地重复内容。保留平台差异、未获批部分与已有用户修改。同步索引、指向该实现的示例及相关链接。
-6. **从使用入口复核。** 对比更新前后的实际生效内容，给出已完成范围、待决定项和平台限制。没有适合推广的改动时，说明原因即可。
+1. 写清何时适用、具体做法、例外，以及要求是必须、建议还是可选。每项规则只在一处维护。
+2. 指定平台的变更先在该平台落实。用同一段材料展示其他平台修改前后的差异、限制和涉及文件。可选择全部同步、只选部分、暂缓或先修改建议。
+3. 改共享条款前检查全部引用。部分采用时，新增独立条款，只有获批的平台直接引用。多个主题复用同一样式时，也按获批范围调整引用。
+4. 同步中英文读者文档，模型规则使用英文。用虚构材料举例，检查路径、链接、素材和元数据。验证命中与未命中的场景，并说明实际回读了哪些结果。
 
-## 共同要求怎样只在选中的平台生效
+[评审示例](examples/sync-review.md) · [英文维护规则](AGENTS.md)
 
-平台组件文件中“采用的规则”下的直接链接决定该平台采用哪些条款。目录、示例和对照表只帮助查找。每个条款写明阅读目的，平台文件只保留实现细节和明确的本地例外。
+## English
 
-| 评审结果 | 落地方式 |
-| --- | --- |
-| 仅源平台使用 | 规则留在源平台，其他实现继续使用当前条款。 |
-| 多个平台采用，仍有其他使用方未选中 | 将新增要求独立写入 `common/components/<组件名>/<条款名>.md`。仅在获批平台的“采用的规则”中加链接，给对照表补充采用范围。 |
-| 原条款需要替换，只有部分使用方接受 | 新增独立版本，写明变更条件和完整的新要求。选中平台把原链接换成新链接。保留原版本供其他使用方继续使用。 |
-| 现有全部使用方已确认 | 可以直接改共用条款。把各平台的呈现差异留在本地，合并重复条款前逐一检查引用。 |
+Place a rule according to the conditions that make it relevant. Give one example it should affect, then vary a condition to identify a case it should leave alone.
 
-直接收到“修改共同规则”的要求时，先查清所有生效范围，再提交覆盖这些对象的评审。平台名称相同也要检查交付环境，例如通用 Markdown 和 GitHub 预览。若改动已得到明确授权，按已批准的对象处理。
+### Choose the owner
 
-## 新增平台、组件和样式
+Keep a one-off change in its document. Save personal defaults in [local settings](themes/README.md) and project conventions in their project. For a public rule, vary purpose, platform, component, diagram, and theme one at a time.
 
-- **平台**采用 `platforms/<平台名>/README.md` 作为入口。组件使用 `components/<组件名>.md`，在“采用的规则”下链接相应的共同要求，补入原生或替代写法、可验证示例、限制和回读方式。更新平台索引、技能入口、组件对照表与公开示例。
-- **组件**使用稳定的小写英文名。同一个阅读需求在不同平台共用相同的文件名。新组件可先写源平台并登记其他平台的待核实状态，按上面的评审流程推广。平台专有能力留在平台目录。
-- **样式**按[主题约定](themes/README.md)选择维度。检查所有 `themes/*/theme.yaml` 中同一字段的值，包括复用同一文件的其他主题。举例来说，`rg -n '^typography:' themes` 可以找到字体引用。展示当前效果、拟变更及主题清单。仅改一个使用方时，若样式被共享，新增样式并仅切换指定主题的引用。所有使用方明确同意后可直接修改共享文件。
-- **公开示例**用虚构数据演示相同的条件、动作与结果。示例、评审记录和提交说明均使用相对路径与公开来源。保留原始对话、评论、内部链接和样张的访问边界。对外提供图片前，检查可见文字、文件名和元数据。
+| Scope | Location | Example |
+| --- | --- | --- |
+| Quality across documents | `common/` | Keep conditions with claims. Load editing and visual checks only for those operations. |
+| Reader goal and content order | `purposes/` | Keep code, output, and reasoning together in a technical explanation. |
+| Component meaning | `components/` | A caption provides context or attribution. |
+| Relationships in a diagram | `diagrams/` | Align observation times in a comparison. |
+| Platform capabilities, fallbacks, and preferences | `platforms/` | Use dynamic numbering for Lark sections. |
+| One visual choice | `styles/` | Line treatment, palette, or type hierarchy. |
+| Combination of styles | `themes/` | Reuse a palette and change the illustration style. |
 
-## 提交前怎样验收
+**Keep every condition that limits a rule.** Hand-drawn illustrations for technical designs in Lark require both a purpose and a platform match. Personal choices use conditional settings. For an explicitly shared Lark default, keep the purpose condition in the Lark guide and reference the reusable style. Test a Lark notice and a Markdown design as neighboring cases.
 
-从 [SKILL.md](SKILL.md) 进入实际任务，跟随链接检查行为。需要试写时用临时副本，评审前后分别检查每个平台采用的条款和具体示例。
+### Review and verify
 
-| 场景 | 应观察到的结果 |
-| --- | --- |
-| 单篇文档的提醒调整 | 变更仅作用于当前文档。 |
-| 依次从飞书、Notion、Markdown 提出一项可复用的新要求 | 每个起点都能找到另外两个实现。评审前只有源平台采用新要求。 |
-| 全部接受、只选一个、拒绝或要求改建议 | 三个平台、两个平台、一个平台、一个平台分别采用本轮规则。重复执行同一选择后，每条引用只出现一次。 |
-| 对已有共用规则只同意部分替换 | 未选中平台继续引用原有版本，读取时得到原来的要求。 |
-| Markdown 渲染目标未知和明确为 GitHub | 通用写法能独立阅读，GitHub 示例选择合适的提示语法。 |
-| 两个主题共享字体，只调整其中一个 | 影响清单包含两者，第二个主题的字体及原文件内容保持原样。 |
-| 只替换一个本地插图文件 | 其他三项仍来自所选主题，覆盖内容仅在本地生效。 |
+1. Record the trigger, behavior, exceptions, and whether the rule is required, recommended, or optional. Give each rule one authoritative home.
+2. Apply a platform-specific change there first. Compare the same passage across other platforms, including differences, limitations, and affected files. Reviewers can choose all, a subset, defer, or revise.
+3. Check all references before changing shared guidance. For partial adoption, add a separate clause and link it directly only from approved platforms. Apply the same principle to styles shared by multiple themes.
+4. Update both reader languages and keep model rules in English. Use fictional examples and check paths, links, assets, and metadata. Test matching and excluded cases and state what was verified in a live editor.
 
-检查相对链接和示例格式，核对主题四项引用均存在。检查原生块时区分示例语法验证与在真实平台回读的结果。
+[Review example](examples/sync-review.md) · [Model maintenance instructions](AGENTS.md)

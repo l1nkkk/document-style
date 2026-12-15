@@ -1,28 +1,16 @@
-# 写作原则
+# Writing for the intended reader
 
-**让读者先得到一个成立的答案，再看懂它为什么成立。** 把会改变答案的条件写在结论旁边。内容较多时，拆段、拆表或拆图，保留读者理解和判断所需的信息。
+Identify the reader, the purpose, and the limits of the source material. Choose an opening that fits them. An announcement can give the arrangements immediately. A record of events can preserve chronology.
 
-## 把条件写进结论
+## Preserve meaning
 
-假设一款阅读应用只有在书架显示“已下载”后，才保证整本书可以离线阅读。点击下载只会把书加入队列。
+- Keep the actors, sequence, causality, scope, and degree of certainty intact. Put qualifications close to the claim they change. "Extensions require approval" loses a condition if shortened to "Extensions are available."
+- Distinguish observations, inferences, proposals, and hypothetical examples. Attribute claims where the reader can check them. Identify material uncertainties.
+- Introduce important concepts, objects, and data with enough context to understand them on first use. Keep names consistent.
+- When condensing, account for unique background, definitions, reasoning, conditions, examples, and exceptions. Reorganize dense material before trimming it.
 
-| 原句 | 读者可能采取的动作 | 建议改写 |
-| --- | --- | --- |
-| 点一下就能离线阅读 | 点击后立即断网，书还在排队 | 等书架显示“已下载”，再断网阅读整本书。 |
-| 下载失败就重试 | 网络尚未恢复，重试继续失败 | 如果下载因断网中断，恢复连接后再点“重试”。 |
+## Make the text easy to follow
 
-写作时从一个具体动作开始，接着交代谁做了什么、条件怎样变化、读者可以看到什么。需要比较时保持例子中的对象和起点一致，只改变要说明的条件。
+Keep each paragraph focused on one subject. When a bold opening summarizes a paragraph, include the main point and its essential qualifications. Preserve the natural voice and rhythm of the genre.
 
-## 保留事实、原因与边界
-
-- **开篇直接回答读者的问题。** 将来源、版本、术语定义和适用范围放在第一次用到它们的位置。背景会影响全文判断时，在开头交代。
-- **让读者知道结论从何而来。** 将观测记录、推断、设计目标和假设示例分开表达。引用链接靠近对应主张。保留原文对时间、数量、范围和可能性的限定。
-- **用准确名称串起过程。** 首次提到状态、编号、快照或指标时，交代由谁生成、代表什么、何时更新。技术说明解释组件解决的问题、选择原因和适用边界。
-- **每段推进一个判断。** 用粗体领起一段时，让粗体能单独概括整段的结论与必要条件。例证、反例和推导紧随其后。列表和表格同样适用。
-- **让去重保留独有信息。** 合并相似段落前逐项核对条件、因果、顺序、例子和例外。长解释可以移到邻近小节或附录，为正文保留直接入口。
-
-## 改写已有文档
-
-1. 在原文中核对待改段落的高亮、下划线、笔记、评论锚点及回复关系，区分读者标注与版式强调。标注正文和作者信息留在原文中，改稿说明仅报告保留情况。
-2. 写入前重读最新版本，优先局部原位编辑。保留带批注的文字与锚点。必须替换时，先核实对应关系，再迁移可恢复的标注。平台看不到原标注或无法迁移时，保留原段，在附近补写。
-3. 写入后回读改动区域，核对原意、标注、链接落点和评论线程。对比源材料，复核是否遗漏定义、前提、过程、条件或例外。说明无法核验的段落及标注类型。
+Check the result against the request and the sources. Can a first-time reader understand each key statement with the context available at that point?

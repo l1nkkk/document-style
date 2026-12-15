@@ -1,49 +1,93 @@
-# 选择和定制主题
+# 主题与本地配置 · Themes and local settings
 
-[清爽蓝灰](clean-blue-gray/README.md)是首个内置主题。主题把四项样式组合在一起，文档用途和平台可独立切换。AI 按这里的约定读取 YAML，编辑器里的实际效果由目标平台的能力决定。
+[中文](#中文) · [English](#english) · [清爽蓝灰 · Clean Blue Gray](clean-blue-gray/README.md)
 
-## 按任务或本地配置选择
+## 中文
 
-单篇文档可以在任务中指定主题或单项样式。例如，只将插图换为线稿，其他三项沿用主题。
+你可以在单次任务中指定主题或只换一项样式。跨项目复用时，选择下列配置之一，保存到仓库外的 `~/.config/document-style/config.yaml`。AI 在写作时按英文规则读取这些约定。
 
-跨项目复用时，可在仓库外创建 `~/.config/document-style/config.yaml`。下面演示主题与两项覆盖的组合。只选主题时保留第一行即可。
+### 四个独立的样式选项
+
+| 字段 | 控制内容 | 清爽蓝灰使用的值 |
+| --- | --- | --- |
+| `colors` | 配色 | `blue-gray` |
+| `typography` | 字体、字重、字号层次 | `readable` |
+| `illustrations` | 插图线条、形状与质感 | `technical-line` |
+| `layouts` | 间距、分组和边框 | `grouped` |
+
+只选择主题时，保留第一行即可。若想替换字体，先在配置旁创建 `typography.md`，写明希望的字体层次，再加上覆盖项。
 
 ```yaml
 theme: clean-blue-gray
 overrides:
   typography: ./typography.md
-  illustrations: ./illustrations.md
 ```
 
-字体文件描述标题、正文和代码的字体层次。插图文件描述线条、纹理和标签，颜色可以继续引用所选主题。
+### 只给飞书技术方案换插图
 
-相对路径从配置文件所在目录解析。只读取明确指定的样式文件。若文件缺失，沿用主题中对应的样式并指出缺失字段。覆盖文件和参考素材均留在仓库外。
-
-## AI 如何读取主题
-
-1. 根据所选名称或目录名找到 `themes/<主题名>/theme.yaml`。本地配置仅使用 `theme` 和 `overrides`。
-2. 主题中每个值对应 `styles/<字段名>/<值>.md`。例如 `typography: readable` 对应 [readable.md](../styles/typography/readable.md)。字段与路径见下表。
-3. 对当前主题应用本地覆盖，再应用项目与本次的具体要求。明确点名另一个主题时从新主题的组合开始。明确指定的一次性样式只影响该项。没有主题时保留现有样式或平台默认值。
-4. 主题不存在或配置无法读取时说明具体问题，其他有效规范继续生效。平台缺少精确字色或字体时保留信息层次，使用原生样式中最相近的选择。
-
-| 字段 | 规定什么 | 清爽蓝灰的示例 |
-| --- | --- | --- |
-| `colors` | 各颜色角色和对比度 | [蓝灰](../styles/colors/blue-gray.md) |
-| `typography` | 字体、字重、层级和最大字号观感 | [易读层次](../styles/typography/readable.md) |
-| `illustrations` | 图形、线条、标签和质感 | [技术线图](../styles/illustrations/technical-line.md) |
-| `layouts` | 间距、分组、边框与留白 | [阅读分组](../styles/layouts/grouped.md) |
-
-## 贡献新的组合
-
-例如要增加手绘主题，先添加 `styles/illustrations/pencil.md`，写明线条、纹理、标签和需要检查的效果。从现有主题复制一份配置到新目录，更改名称和插图字段，其他三项继续引用原样式。
+在配置旁创建 `pencil.md`，写明手绘风格，例如“铅笔轮廓，轻微纸纹，标签沿用主题字体”。下面的配置只在交付平台为飞书、用途为技术方案时采用该文件。飞书通知和 Markdown 技术方案沿用主题插图。
 
 ```yaml
-name: pencil-blue-gray
-display_name: 蓝灰手绘
-colors: blue-gray
-typography: readable
-illustrations: pencil
-layouts: grouped
+theme: clean-blue-gray
+rules:
+  - when:
+      platform: lark
+      purpose: technical-design
+    apply:
+      illustrations: ./pencil.md
 ```
 
-这是扩展示例。添加时让 `name` 与目录名一致，补上主题预览、这里的入口和[贡献检查](../CONTRIBUTING.md)。新增字体规范采用同样的方式，在 `styles/typography/` 增加文件，再由主题的 `typography` 引用。
+平台可选 `lark`、`notion`、`markdown`。用途可选 `how-to`、`technical-explanation`、`technical-design`、`research-report`。可以只填一个条件。填入多个条件时需全部满足。配置值可以是相对于配置文件的 Markdown 路径，也可以是已存在的样式 ID。
+
+先应用主题，再应用覆盖项和按顺序命中的条件。项目约定与本次明确要求优先。若改选另一个主题，从新主题的组合开始。单项文件缺失时保留该项已有样式。没有主题时沿用原稿或平台样式。
+
+### 贡献新主题
+
+给新组合创建 `themes/<id>/theme.yaml` 和双语预览。`name` 对应目录名，`display_name` 用于展示。只有上表的四个字段引用 `styles/<字段名>/<值>.md`。例如，新增字体规范后可以只替换 `typography`，继续引用另外三项。
+
+[查看主题配置](clean-blue-gray/theme.yaml) · [贡献指南](../CONTRIBUTING.md)
+
+## English
+
+Choose a theme or a single style for one task. To reuse preferences across projects, save one of the following configurations outside the repository at `~/.config/document-style/config.yaml`. The agent interprets these settings while writing.
+
+### Four independent style choices
+
+| Field | Controls | Clean Blue Gray value |
+| --- | --- | --- |
+| `colors` | Palette | `blue-gray` |
+| `typography` | Typeface, weight, and size hierarchy | `readable` |
+| `illustrations` | Line treatment, shapes, and texture | `technical-line` |
+| `layouts` | Spacing, grouping, and borders | `grouped` |
+
+Keep only the first line to select a theme. To replace the type hierarchy, create `typography.md` beside the configuration, describe the desired typography, and include the override.
+
+```yaml
+theme: clean-blue-gray
+overrides:
+  typography: ./typography.md
+```
+
+### Change illustrations only for Lark technical designs
+
+Create `pencil.md` beside the configuration. For example, specify pencil outlines, subtle paper grain, and labels in the theme's typeface. This rule requires both Lark delivery and a technical design. A Lark notice and a Markdown design keep their theme illustrations.
+
+```yaml
+theme: clean-blue-gray
+rules:
+  - when:
+      platform: lark
+      purpose: technical-design
+    apply:
+      illustrations: ./pencil.md
+```
+
+Platforms are `lark`, `notion`, and `markdown`. Purposes are `how-to`, `technical-explanation`, `technical-design`, and `research-report`. Supply one or both conditions. All supplied conditions must match. Values can be paths to Markdown files relative to the configuration or existing style IDs.
+
+Start with the theme, then overrides and matching rules in order. Project conventions and explicit task requirements take priority. Selecting a different theme starts a fresh combination. Missing files leave the prior style in place. With no theme, keep the original or native presentation.
+
+### Contribute a theme
+
+Create `themes/<id>/theme.yaml` and a bilingual preview. The `name` matches the directory and `display_name` labels the theme. Only the four fields above reference `styles/<field>/<value>.md`. For example, after adding a type guide, change only `typography` and reuse the other three choices.
+
+[Theme configuration](clean-blue-gray/theme.yaml) · [Contributing](../CONTRIBUTING.md)

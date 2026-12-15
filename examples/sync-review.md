@@ -1,33 +1,37 @@
-# 一次可以部分接受的同步评审
+# 只同步到选中的平台 · Selective platform adoption
 
-这个虚构案例以[离线阅读](offline-reading.md)为例。拟在飞书的等待提示中补充一条操作建议，帮助读者在任务完成前决定下一步。
+[中文](#中文) · [English](#english)
 
-## 已按要求处理飞书
+## 中文
 
-**修改前**　等书架显示“已下载”，再断网阅读整本书。
+在这个虚构的评审中，维护者先更新飞书规范，要求在等待提示中补充可以观察到的完成信号。
 
-**修改后**　等书架显示“已下载”，再断网阅读整本书。若仍在校验，请保持联网。
+**修改前**　文件传输完成后，请等待校验结束。
 
-原有条件让读者知道何时可以断网。新增的动作解决了读者看到“校验中”时该怎么做的问题。
+**修改后**　文件传输完成后，请等待校验结束。书架显示“已下载”时，就可以断网阅读。
 
-## 其他平台的建议
+| 平台 | 本轮建议 |
+| --- | --- |
+| 飞书 | 已按本次要求，在原生高亮块内增加第二句 |
+| Notion | 在同一个 Callout 中追加第二句，沿用原图标和背景 |
+| Markdown | 在独立段落内追加第二句。GitHub 可放入同一个 Alert |
 
-| 范围 | 目前的表现 | 建议与实际差异 |
-| --- | --- | --- |
-| [飞书](../platforms/lark/components/callout.md) | 已在原生块内增加第二句 | 这次指定的修改已完成 |
-| [Notion](../platforms/notion/components/callout.md) | Callout 只提示何时可断网 | 在同一个 Callout 内追加“若仍在校验，请保持联网。”，沿用原有图标和背景 |
-| [Markdown](../platforms/markdown/components/callout.md) | 加粗标签后的短段落只提示何时可断网 | 在同一段追加这句话。GitHub 上可以留在同一个 Alert 内，通用阅读器只依靠文字呈现 |
+维护者可以选全部、指定平台、暂缓，或先修改建议。如果只同意同步到 Notion，飞书和 Notion 共同采用“等待提示应指出完成信号”。新增独立条款 `components/callout/completion-signal.md`，仅在这两个平台高亮块的 `Adopted rules` 下加入链接。原有共同条款继续有效，Markdown 沿用原来的提示。
 
-**拟共用的要求**　读者必须等待某个状态时，在提示中给出尚未达到该状态时应采取的动作。
+## English
 
-本轮可以选“全部同步”“仅同步 Notion”“仅同步 Markdown”“暂不同步”，也可以先调整第二句。选择前，飞书以外的规范和共同条款沿用原有内容。
+In this fictional review, a maintainer updates Lark first so a waiting message includes an observable completion signal.
 
-## 如果用户选择“仅同步 Notion”
+**Before** After the transfer finishes, wait for verification to complete.
 
-1. 将新增要求写在 `common/components/callout/waiting-action.md`，原有高亮块共同要求继续有效。
-2. 飞书和 Notion 在“采用的规则”中增加到该文件的链接，示例展示两句话。飞书本地临时规则已并入新条款，删除重复表达。
-3. 对照表注明新增条款的采用范围。检查 Markdown 仍然只引用原来的共同要求，仍然呈现原有短句。
+**After** After the transfer finishes, wait for verification to complete. When the bookshelf says “Downloaded,” you can read offline.
 
-如果这次只涉及飞书可用的边框颜色，其他平台已经能实现同样的阅读效果，可以直接报告各平台已满足，无需为同步而改动其他规范。
+| Platform | Proposed treatment |
+| --- | --- |
+| Lark | The requested change has added the second sentence to the native callout. |
+| Notion | Append the sentence to the same Callout, preserving its icon and background. |
+| Markdown | Append it to the same paragraph or GitHub alert. |
 
-[返回贡献流程](../CONTRIBUTING.md)
+The maintainer can approve all, select platforms, defer, or revise. If only Notion is selected for synchronization, Lark and Notion adopt the additional rule that waiting messages identify a completion signal. Add `components/callout/completion-signal.md` and link it only in those two callout guides under `Adopted rules`. The original base rule stays active and Markdown keeps the original reminder.
+
+[贡献指南 · Contributing](../CONTRIBUTING.md) · [对照平台 · Compare platforms](offline-reading.md)

@@ -1,23 +1,30 @@
 ---
 name: document-style
 license: MIT
-description: 飞书、Notion、Markdown 文档写作排版、主题定制与跨平台规范维护。
+description: Style Lark, Notion and Markdown docs. Maintain rules.
 ---
 
 # Document Style
 
-路径以本文件所在目录为准。用户本次明确要求优先，随后采用项目约定、本地设置和仓库默认值。平台能力决定哪些效果可以实际呈现。
+Resolve links from the file containing them. Write in the language requested for the deliverable. Otherwise preserve the source language for edits and follow the user's language for new material. The language of these instructions and the repository's bilingual reader guides do not set the output language.
 
-## 先确定要改的对象
+## Choose the task
 
-- **创建或修改一篇文档**时，以下规范只应用于交付物。包括“这里改成高亮块”“这一篇换个字体”等编辑要求。
-- **明确要求保存默认值、更新规范或维护本仓库**时，先读 [维护指引](AGENTS.md) 和 [贡献流程](CONTRIBUTING.md)。本地设置存放在仓库外。维护公共规范时仅使用可公开的材料和自拟示例。更新某一平台时，先完成指定范围，再提交其他平台的建议供用户选择。共享变更先检查全部使用方，按确认范围写入。
-- **只讨论或评审方案**时，提供建议和示例，等用户要求实施再写入。
+- **Write or edit a document.** Apply the guidance below to the requested scope. Keep one-off changes in the deliverable.
+- **Save a default or update this repository.** Read [maintenance and rule placement](AGENTS.md) before writing. Identify audience, scope, and owner. Review related platforms and limit changes to approved targets.
+- **Review or discuss.** Report findings and recommendations. Wait for an implementation request before writing.
 
-## 按需组合文档规范
+## Load only applicable guidance
 
-1. 阅读[写作原则](common/writing.md)和[内容组织](common/structure.md)。确定读者、要完成的动作和交付平台。用户给出用途或项目有对应规范时参考[用途目录](purposes/README.md)，缺少专门规则时按读者的实际问题组织。
-2. 按最终交付位置选[飞书](platforms/lark/README.md)、[Notion](platforms/notion/README.md)或 [Markdown](platforms/markdown/README.md)。导入时用的中间格式不决定最终样式。多平台交付时逐个检查。平台未知时用可移植的语义结构。
-3. 遇到高亮块等组件，从目标平台进入相应文件，仅采用其“采用的规则”下直接链接的共同条款和平台本地要求。跨平台[对照表](common/components/README.md)供查询，索引中的条目不自动启用。
-4. 按[主题指南](themes/README.md)结合本地设置、项目要求与本次选择，解析主题的四项样式。只加载本次需要的样式文件。交付物只呈现样式效果，配置内容和文件位置留在本地。涉及配图时先读[配图原则](common/illustration.md)。没有指定主题时沿用原稿或平台原生样式。
-5. 用目标平台可用的编辑方式交付。改稿前核对原文和阅读标注，交付前回读变更区域。对照来源检查关键条件与例外，确认只读标题和重点能掌握主线，正文仍能解释原因。说明实际核对范围和平台造成的可见差异。
+1. Read [writing](common/writing.md) and [structure](common/structure.md). For existing material also read [editing](common/editing.md). Keep a small correction local. Preserve a brief message's natural length.
+2. Identify the reader's goal. Use the [purpose index](purposes/README.md) to select a matching guide for the document or relevant section. If none fits, use the general guidance. Examples illustrate options and create no requirements.
+3. Select the final delivery platform for each output, even if its intermediate format differs. Read [Lark](platforms/lark/README.md), [Notion](platforms/notion/README.md), or [Markdown](platforms/markdown/README.md) as applicable. Apply its defaults when the relevant element occurs. For an unknown platform, use portable structure.
+4. Follow only the relevant rows under **Adopted rules**. If a row delegates to a dedicated guide, read that guide and its adopted links. Apply the linked requirements and scoped platform exceptions. The [component map](components/README.md) is a lookup aid. For an unknown platform, use the relevant base component without platform additions.
+5. Read [visual guidance](common/illustration.md) when considering an image. For a diagram, select its [form](diagrams/README.md) before styling it. Resolve [themes and overrides](themes/selection.md) for visual choices. Load only the styles in use.
+6. Check meaning, qualifications, and readability at the intended size. For edits, verify the affected content and annotations. Report material limitations, including any results inspected only as source.
+
+## Resolve overlap
+
+Follow the current request, then project conventions, local preferences, and repository defaults. Purpose governs content, components and diagrams govern meaning, the platform governs rendering and platform preferences, and selected styles govern appearance. Preserve meaning when adapting to a platform limitation.
+
+Apply each rule only within its stated conditions. A required rule protects fidelity or an actual constraint. A recommendation guides judgment. An optional treatment depends on the task. A component's availability alone does not require adding it. Prefer the most specific applicable default. Clarify only material ambiguity that the request and context cannot resolve.

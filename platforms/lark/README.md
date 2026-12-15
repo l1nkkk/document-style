@@ -1,27 +1,35 @@
-# 飞书文档
+# Lark documents
 
-使用飞书原生标题、段落、列表、表格、图注和[高亮块](components/callout.md)。将结构交给原生组件维护，便于读者继续编辑、移动和评论。
+Apply these defaults to Lark output unless the task or project specifies a different treatment. Keep a short announcement as short as its content permits. For a local edit, preserve the surrounding structure.
 
-## 标题与导航
+## Adopted rules
 
-- 目录最多三级。一级用于章节，二级用于主题，三级用于确实需要单独跳转的细分。按内容逐级展开。
-- 开启原生动态编号。每层第一项从 1 开始，后续同级自动递增，子标题继承上级编号。标题文字只写主题，稳定的业务编号可以单独保留。
-- 无需进入目录的并列问题使用单独一行加粗正文，答案另起一行。主题允许时用统一的强调色。需要明显区分时，在同级小节之间插入原生分割线。父标题已分组时省去分割线。
+Follow the matching row only for elements used in this document.
 
-支持 `seq-level` 的飞书 XML 写入方式可以参考以下片段。
+| Element | Lark default and implementation |
+| --- | --- |
+| [Heading](../../components/heading.md) | Use native dynamic numbering for section headings and up to three outline levels. See the numbering example below. |
+| [Quotation](../../components/blockquote.md) | Use native quote blocks. For optional extended background, use regular weight and default text color. Keep essential context outside the inset. |
+| [Table](../../components/table.md) | Use editable native rows and cells. Preserve headers and verify spans after editing. |
+| [Code block](../../components/code-block.md) | In Lark document XML, place `code` inside `pre`. Set `lang` when known and escape literal XML characters inside the code. |
+| [Caption](../../components/caption.md) | Prefer the image's native `caption`. Read it back before consolidating an old standalone caption. Keep any unique explanation next to the image. |
+| [Callout](components/callout.md) | Follow the dedicated guide for adoption and rendering. |
+
+## Platform preferences
+
+Use levels one, two, and three for chapters, topics, and substantial subtopics as needed. For parallel questions that belong outside the outline, place the question on its own bold line in the theme's emphasis color when available. Put the answer on a new line in regular weight. Use native dividers between adjacent peer groups when extra separation helps. A parent heading already provides separation.
+
+Keep numbering in the native heading fields. Start each sequence at one and let peers increment automatically. Retain meaningful stable IDs in heading text. For tools that support `seq-level`, this example yields 1, 1.1, 1.2, and 2.
 
 ```xml
-<h1 seq="1" seq-level="auto">准备阅读</h1>
-<h2 seq="1" seq-level="auto">选择书籍</h2>
-<h2 seq="auto" seq-level="auto">检查下载状态</h2>
-<h1 seq="auto" seq-level="auto">开始阅读</h1>
+<h1 seq="1" seq-level="auto">Prepare to read</h1>
+<h2 seq="1" seq-level="auto">Choose a book</h2>
+<h2 seq="auto" seq-level="auto">Check the download</h2>
+<h1 seq="auto" seq-level="auto">Start reading</h1>
 ```
 
-在最终文档中核对目录和实际编号，预期依次显示 1、1.1、1.2、2。检查折叠内容中的重复标题和移动章节后的跳转位置。工具缺少编号功能时保留原生标题，说明需要核验的编号。
+Verify the actual outline, including collapsed sections, numbering, and link targets. If the editor lacks numbering controls, retain semantic headings and report the gap. Avoid typing generated numbers into titles.
 
-## 图片、引用和改稿
+## Editing
 
-- 图片描述写入原生 `caption`。迁移旧图注时，先回读图片描述，再处理重复段落，把独有的解释留在图旁。
-- 对可跳过的长补充说明使用普通字重和默认字色的引用块。正文先写清主结论和成立条件。原文中的链接和高亮就地保留。
-- 编辑前后按[改稿原则](../../common/writing.md)核对段落、富文本、评论锚点和回复。优先原位修改，替换有评论的块前重新核对原句及评论 ID。
-- 交付时验证原生组件、图片位置、编号、链接和标注。平台没有返回的信息要具体说明。
+Follow the [editing guide](../../common/editing.md). Before replacing a commented block, recheck the original phrase and comment anchors. After writing, confirm relevant components, image positions, links, and discussion threads in the returned document.

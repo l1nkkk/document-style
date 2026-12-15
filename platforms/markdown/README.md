@@ -1,11 +1,20 @@
-# Markdown 文档
+# Markdown documents
 
-优先保证源文件与渲染结果都能顺畅阅读。目标渲染器未知时采用通用 Markdown，明确在 GitHub 等环境显示时再使用已支持的扩展。
+Optimize for source readability and the final renderer. Use portable Markdown for an unknown renderer. Enable extensions when the target supports them. Preserve hierarchy, spacing, and illustration style within the renderer's typography and color controls.
 
-- 使用语义标题和连续的层级。标题前后留空行，保持已有链接、标题锚点和仓库相对路径有效。
-- 用列表拆开条件与动作，顺序重要时用有序列表。目标支持表格时，用表格比较多个方案。基础语法环境可改用各项顺序一致的列表。
-- [高亮提醒](components/callout.md)与引用原文使用不同表达。代码围栏尽量标明语言。示例里出现围栏时，外层使用更长的围栏。
-- 图片写出能独立表达关键关系的替代文字，图下注明必要前提和来源。优先选择仓库可访问的相对路径。
-- 字体、精确字号和背景由渲染器控制。沿用主题的层级、间距和插图风格，在目标预览中检查正文、链接、列表、代码块与图片。
+## Adopted rules
 
-[CommonMark 语法](https://spec.commonmark.org/0.31.2/) · [GitHub 书写语法](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
+| Element | Markdown default and implementation |
+| --- | --- |
+| [Heading](../../components/heading.md) | Use semantic heading levels with surrounding blank lines. Check existing anchors after renaming or reordering headings. |
+| [Quotation](../../components/blockquote.md) | Prefix quoted lines with `>` and separate adjacent commentary from the quotation. |
+| [Table](../../components/table.md) | Use aligned list entries for a basic renderer. Use pipe tables where supported, such as GitHub, and escape literal pipes. |
+| [Code block](../../components/code-block.md) | Use a fenced block with a language identifier when known. Choose an outer fence longer than any matching fence in the example. |
+| [Caption](../../components/caption.md) | Give the image meaningful alternative text. Put any visible caption or source in the adjacent paragraph. Prefer portable relative image paths. |
+| [Callout](components/callout.md) | Follow the dedicated guide for adoption and rendering. |
+
+## Editing and preview
+
+Use numbered lists for dependent steps. Apply the [editing guide](../../common/editing.md) to existing content. Check links, nesting, fenced examples, and images in the intended preview.
+
+[CommonMark](https://spec.commonmark.org/0.31.2/) · [GitHub tables](https://github.github.com/gfm/) · [GitHub writing syntax](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)

@@ -1,13 +1,13 @@
-# 蓝灰配色
+# Blue gray
 
-白底、低饱和蓝灰、深色正文。把颜色用在帮助读者找出关系和边界的位置。
+Use a white canvas, restrained blue-gray accents, and dark body text. Use the same palette for related components.
 
-| 角色 | 参考色 | 典型用途 |
+| Role | Reference | Typical use |
 | --- | --- | --- |
-| 主文字 | `#303943` | 正文、主要标签和重要数据 |
-| 次要说明 | `#707A86` | 辅助说明，字号偏小时加深 |
-| 强调 | `#526D82` | 连线、重点文字和小标题 |
-| 边框 | `#D8E0E8` | 表格、分组框与分隔线 |
-| 轻背景 | `#F2F6FA` | 高亮块、表头和次级区域 |
+| Primary text | `#303943` | Body text, labels, important values |
+| Secondary text | `#65717C` | Notes and secondary descriptions |
+| Accent | `#526D82` | Connectors, emphasized text, small headings |
+| Border | `#D8E0E8` | Table lines, outlines, separators |
+| Light fill | `#F2F6FA` | Callouts, column headers, secondary areas |
 
-这些颜色是参考值。用清楚的文字、位置和线型传递差异，保证去掉颜色仍能判断条件与分支。正常显示宽度下若小字过淡，优先用主文字色。目标平台只有命名色时选择接近的浅蓝、灰和默认正文色。
+These are reference values. Use shape, labels, and position alongside color. Check legibility on the actual background. Use primary text for small labels where necessary. For platforms with named colors, approximate the palette using subtle blue or gray fills and native text colors.

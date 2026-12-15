@@ -1,14 +1,14 @@
-# Notion Callout
+# Notion callouts
 
-## 采用的规则
+## Adopted rules
 
-- [高亮块的共同要求](../../../common/components/callout.md)
+- [Shared callout guidance](../../../components/callout.md)
 
-## 平台呈现
+## Platform rendering
 
-使用 Notion 的 Callout 块。标签和正文放在同一块内，允许单独给标签加粗。按主题选择接近的背景色和适量图标，靠文字传达完整条件。
+Use a Callout block. Keep the optional label and main point together. Choose a supported background and, if useful, an icon consistent with the selected theme.
 
-以下为清爽蓝灰主题的单个块示例。写入工具支持原生块时可使用对应字段。
+The following example represents one block using Clean Blue Gray.
 
 ```json
 {
@@ -18,13 +18,13 @@
     "icon": { "type": "emoji", "emoji": "💡" },
     "color": "blue_background",
     "rich_text": [
-      { "type": "text", "text": { "content": "离线阅读" }, "annotations": { "bold": true } },
-      { "type": "text", "text": { "content": "　等书架显示“已下载”，再断网阅读整本书。" } }
+      { "type": "text", "text": { "content": "Offline reading" }, "annotations": { "bold": true } },
+      { "type": "text", "text": { "content": " Wait until the bookshelf says “Downloaded” before going offline." } }
     ]
   }
 }
 ```
 
-回读验证类型为 `callout`，正文和图标可见，后续解释与高亮块同级。若当前工具只能生成普通段落，则使用独立段落加粗标签，并说明最终效果。
+Verify the block type, wording, and intended styling. Keep any longer explanation in an adjacent block. If the tool only supports ordinary paragraphs, use a bold label in its own paragraph with the message and report the difference.
 
-[Notion 官方字段](https://developers.notion.com/reference/block#callout) · [平台总览](../README.md) · [跨平台对照](../../../common/components/README.md)
+[Notion reference](https://developers.notion.com/reference/block#callout) · [Platform guide](../README.md) · [Component map](../../../components/README.md)

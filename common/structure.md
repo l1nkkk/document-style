@@ -1,29 +1,16 @@
-# 内容组织
+# Organizing information
 
-读者扫过标题和重点时应能找到答案。继续读正文时，应能知道依据、操作步骤、限制和例外。
+Let the amount of material and the relationships between ideas determine the structure. A sentence or two may stand alone. For longer documents, group related material so readers can find the main thread and follow the full explanation.
 
-## 按读者的问题安排版面
+| Relationship | Suggested treatment |
+| --- | --- |
+| A condition changes a conclusion | State them together. Emphasize the condition if overlooking it would change the reader's decision. |
+| Several cases share a premise | Give the premise once, then pair each condition with its outcome. |
+| Later steps depend on earlier ones | Preserve the order and identify the dependency. |
+| Several options need comparison | Align dimensions and units. Choose a table or parallel entries based on space and support. |
+| A relationship is hard to describe | Consider whether a [visual](illustration.md) would make it clearer. |
+| Background is useful for deeper reading | Put it near the relevant passage or provide a direct link to it. |
 
-| 读者的问题 | 推荐表达 | 需要保留的信息 |
-| --- | --- | --- |
-| 为什么要这样做？ | 短段落先写结论，再解释原因 | 设计动机、约束、取舍和证据 |
-| 有什么容易漏看的条件？ | 目标平台支持的高亮块或替代形式 | 会改变判断的条件及相应结论 |
-| 遇到不同情况怎么办？ | 一次交代共同起点，再逐项列出分支 | 条件、动作和可观察的结果 |
-| 先做哪一步？ | 原生有序列表 | 前置条件、判断顺序和完成信号 |
-| 方案之间怎么选？ | 以相同维度对齐的表格 | 适用范围、成本、单位和例外 |
-| 谁和谁有关系？ | [解释图](illustration.md)配简短图注 | 方向、边界、时间和角色 |
-| 想了解更深的推导？ | 邻近小节、可跳读的补充说明或附录 | 可定位的引用、过程和示例 |
+Use headings where they help navigation. Keep examples close to their explanation. Let text, tables, and images contribute different information while retaining enough context to interpret each one.
 
-如果一段里有多个“如果、否则”，先看是否会得到不同结果。把不同结果拆项，同一动作的连续因果留在一个短段里。表格过密时拆分比较维度，把长解释放在表后并标明对应行。
-
-## 让标题、正文和示例互相接得上
-
-- 用有意义的章节、主题、子问题组织层次。按需展开，标题写明动作或结论。跳转链接直达小节，移动章节后复核目录、编号、正文引用和稳定标识。
-- 将主问题与答案放在一起。补充历史、另一种实现、较长推导可单独呈现。读者略过补充后仍应知道结论、原因和必要条件。
-- 代码使用原生代码块。输入、代码、输出、解释连续排列。说明哪些结果确定，哪些只是一种可能的顺序。
-- 图展示关系，表比较差异，正文解释推导。各处保留读懂所需的上下文，删除重复表述前核对独有信息。
-- 标题靠近所属内容，图注靠近图片。用段间距区分主题，优先保留平台原生标题、正文、表格和列表的可编辑性。
-
-## 交付前试读
-
-从读者第一次遇到某个对象的位置往下读。遇到“查、复制、重试、恢复”等动作时，能否找到所用数据的来历？只看粗体和标题，条件是否齐全？顺着分支逐项操作，能否判断下一步？
+Check that the main thread still makes sense when readers skip supplemental material. After moving sections, verify navigation and cross-references.
